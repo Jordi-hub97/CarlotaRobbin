@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carlotas Robbin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #0b1120;
+      --accent: #22c55e;
+      --accent-soft: #bbf7d0;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      background: radial-gradient(circle at 30% 0, #4ade80, #16a34a 45%, #166534 100%);
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.55);
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .tag-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 0.35rem 0.8rem;
+      font-size: 0.80rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.5), rgba(30, 64, 175, 0.5));
+      border-radius: 1.4rem;
+      padding: 1.4rem 1.3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.3fr);
+      gap: 1.3rem;
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.85);
+      margin-bottom: 1.8rem;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .hero-main h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-main p {
+      font-size: 0.93rem;
+      color: #e5e7eb;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #022c22;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.7);
+      cursor: pointer;
+    }
+
+    .btn-wa span {
+      font-size: 1.1rem;
+    }
+
+    .cta-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-side {
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 1.1rem;
+      padding: 0.9rem 0.9rem 1.1rem;
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+    }
+
+    .hero-side h2 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-side p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .pill {
+      border-radius: 0.9rem;
+      padding: 0.55rem 0.6rem;
+      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .pill strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--accent-soft);
+    }
+
+    .pill span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      margin-bottom: 0.7rem;
+      margin-top: 0.2rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      gap: 0.9rem;
+      margin-bottom: 1.6rem;
+    }
+
+    @media (min-width: 720px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 1rem;
+      padding: 0.9rem;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      box-shadow: 0 12px 25px rgba(15, 23, 42, 0.9);
+    }
+
+    .card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .price-group {
+      margin-bottom: 0.4rem;
+    }
+
+    .price {
+      font-size: 0.82rem;
+      color: var(--accent-soft);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      margin-right: 0.3rem;
+      margin-bottom: 0.15rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.25);
+      color: #a5f3fc;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+    }
+
+    .card p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 0.8rem 1rem 1.1rem;
+      font-size: 0.75rem;
+      text-align: center;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="logo">🐱</div>
+        <div>
+          <div class="brand-title">Carlotas Robbin</div>
+          <div class="brand-sub">Postres fríos caseros en Xalapa</div>
+        </div>
+      </div>
+      <div class="tag-pill">
+        Hecho en casa · Entregas por pedido
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-main">
+        <h1>Carlotas listas para tu antojo.</h1>
+        <p>
+          Postres fríos de galleta con crema casera. Pide por WhatsApp, aparta tu horario
+          y te confirmo tiempo de entrega y punto de encuentro.
+        </p>
+
+        <div class="hero-badges">
+          <div class="badge">🎂 Ideal para acompañar tu café</div>
+          <div class="badge">👨‍👩‍👦 Pregunta por las promos en 2 o mas carlotas!</div>
+          <div class="badge">📍 Xalapa, Departartamentos y alrededores</div>
+        </div>
+
+        <div class="cta-group">
+          <a class="btn-wa"
+             href="https://wa.me/2721302370?text=Hola,%20quiero%20hacer%20un%20pedido%20de%20Carlotta%20😺"
+             target="_blank">
+            <span>💬</span> Pedir por WhatsApp
+          </a>
+          <div class="cta-note">
+            Ayuda a Robbin a pagar su deudas :D
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <h2>Horarios y pedidos</h2>
+        <p>Por ahora trabajo bajo pedido. Escríbeme con un poco de tiempo para asegurar tu Carlotta.</p>
+
+        <div class="mini-grid">
+          <div class="pill">
+            <strong>Pedidos</strong>
+            <span>Lunes a sábado, horario flexible (24hrs si vives en los Departartamentos).</span>
+          </div>
+          <div class="pill">
+            <strong>Entrega</strong>
+            <span>Acordamos punto en Xalapa.</span>
+          </div>
+          <div class="pill">
+            <strong>Pago</strong>
+            <span>Efectivo · Transferencia.</span>
+          </div>
+          <div class="pill">
+            <strong>Anticipo</strong>
+            <span>Para pedidos grandes.</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section>
+      <h2 class="section-title">Menú de Carlottas</h2>
+      <div class="menu-grid">
+        <article class="card">
+          <h3>Carlotta de Limón</h3>
+          <div class="price-group">
+            <div class="price">pz 25$ (159gr) </div>
+            <div class="price">2 x 45</div>
+          </div>
+          <div>
+            <span class="tag">Clásica</span>
+            <span class="tag">Refrescante</span>
+          </div>
+          <p>La de toda la vida: galleta María, cremita de limón y el frío perfecto. Para el antojo rápido o la sobremesa.</p>
+        </article>
+
+        <!-- <article class="card"> 
+          <h3>Carlotta de Fresa</h3>
+          <div class="price-group">
+            <div class="price">Chica – $65 MXN</div>
+            <div class="price">Grande – $110 MXN</div>
+          </div>
+          <div>
+            <span class="tag">Frutal</span>
+            <span class="tag">Dulce suave</span>
+          </div>
+          <p>Cremita suave con toque de fresa, fresca pero dulce. Ideal para compartir con alguien que ame lo rosita.</p>
+        </article> 
+
+        <article class="card">
+          <h3>Carlotta Oreo</h3>
+          <div class="price-group">
+            <div class="price">Chica – $70 MXN</div>
+            <div class="price">Grande – $120 MXN</div>
+          </div>
+          <div>
+            <span class="tag">Oreo lovers</span>
+            <span class="tag">Más intensa</span>
+          </div>
+          <p>Capa cremosa con trozos de Oreo y base de galleta. Postre para el que dice “yo sí quiero algo bien dulce”.</p>
+        </article> -->
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    🐱 Carlottas Robbin · Proyecto casero en construcción · Si llegaste por un QR, gracias por apoyar.
+  </footer>
+</body>
+</html>
